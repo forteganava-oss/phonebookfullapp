@@ -1,12 +1,17 @@
 const express = require('express')
 const app = express()
 const morgan = require('morgan')
+const path = require('path')
 require('dotenv').config()
 const Person = require('./models/person')
 
 
-app.use(express.static('dist'))
+app.use(express.static(path.join(__dirname, 'dist')))
 app.use(express.json())
+
+app.get('/', (req, resp) => {
+  resp.sendFile(path.join(__dirname, 'dist', 'index.html'))
+})
 
 
 morgan.token('body', (req) => req.method === 'POST' ? JSON.stringify(req.body) : '')
