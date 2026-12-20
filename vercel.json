@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "outputDirectory": "dist",
+  "functions": {
+    "index.js": {
+      "includeFiles": "dist/**"
+    }
+  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/index.js" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/index.js" }
   ]
 }
