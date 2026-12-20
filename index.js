@@ -45,9 +45,7 @@ app.get('/api/persons', (req, resp) => {
 
 })
 
-app.get('/', (req, res) => {
-  res.json({ ok: true, mensaje: 'API FUNCIONANDO' });
-});
+
 
 app.get('/info', (req, resp, next) => {
   const receivedTime = new Date()
